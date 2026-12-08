@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>企業概論期末報告 - 應用材料 (Applied Materials) | 第八組</title>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #00a8e8;
+            --dark-bg: #0f172a;
+            --light-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* 導覽列 */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+        }
+
+        nav .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* 封面 Hero 區塊 */
+        header.hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.85)),
+                        url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 6rem 1.5rem;
+        }
+
+        header.hero .badge {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: #0f172a;
+            font-weight: 700;
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        header.hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        header.hero p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* 共用容器與區塊標題 */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--dark-bg);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            background: var(--primary-color);
+            bottom: 0;
+            left: 20%;
+            border-radius: 2px;
+        }
+
+        /* 卡片樣式 */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border-color);
+        }
+
+        /* 一、訪談記錄 */
+        .interview-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1.1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .interview-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-tag {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 0.4rem 0.9rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .interview-details h3 {
+            color: var(--primary-color);
+            margin-top: 1.2rem;
+            margin-bottom: 0.4rem;
+            font-size: 1.1rem;
+        }
+
+        .proof-box {
+            background: #1e1f22;
+            border-radius: 10px;
+            padding: 0.8rem;
+            text-align: center;
+            color: #cbd5e1;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .proof-box img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+
+        /* 二、企業簡介 */
+        .company-banner {
+            width: 100%;
+            max-height: 240px;
+            object-fit: contain;
+            background-color: #2c7298;
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            display: block;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+
+        .stat-card .label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .stat-card .value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark-bg);
+            margin-top: 0.3rem;
+        }
+
+        .mvc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .mvc-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .core-values {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .core-values span {
+            background: #f1f5f9;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* 三、PEST 宏觀分析 */
+        .pest-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .pest-card {
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .pest-card.s-card { border-top-color: #0284c7; }
+        .pest-card.e-card { border-top-color: #0d9488; }
+        .pest-card.t-card { border-top-color: #4f46e5; }
+
+        .pest-letter {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .pest-card ul {
+            margin-top: 1rem;
+            padding-left: 1.2rem;
+        }
+
+        .pest-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* 四、微觀環境分析 */
+        .micro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .micro-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1.2rem;
+        }
+
+        .micro-card h3 {
+            color: var(--dark-bg);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .micro-card ul {
+            padding-left: 1.2rem;
+        }
+
+        .micro-card li {
+            margin-bottom: 0.6rem;
+        }
+
+        /* 五、管理問題 */
+        .problem-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .problem-wrapper img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .problem-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .problem-item h3 {
+            color: #b91c1c;
+            margin-bottom: 0.5rem;
+        }
+
+        .problem-item ul {
+            padding-left: 1.2rem;
+        }
+
+        /* 六、企劃執行方案 (流程) */
+        .plan-flow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .flow-step {
+            position: relative;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .step-badge {
+            display: inline-block;
+            background: var(--dark-bg);
+            color: #fff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .flow-step.action .step-badge { background: var(--primary-color); }
+        .flow-step.result .step-badge { background: #059669; }
+
+        .flow-step ul {
+            padding-left: 1.2rem;
+            margin-top: 0.8rem;
+        }
+
+        .flow-step li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* 頁尾 */
+        footer {
+            background: var(--dark-bg);
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            header.hero h1 { font-size: 2rem; }
+            .interview-grid, .problem-wrapper { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <nav>
+        <div class="logo">企業概論期末報告 | G8</div>
+        <ul>
+            <li><a href="#interview">訪談記錄</a></li>
+            <li><a href="#company">企業簡介</a></li>
+            <li><a href="#pest">宏觀環境</a></li>
+            <li><a href="#micro">微觀環境</a></li>
+            <li><a href="#management">管理問題</a></li>
+            <li><a href="#proposal">企劃方案</a></li>
+        </ul>
+    </nav>
+
+    <!-- 封面區塊 -->
+    <header class="hero">
+        <span class="badge">企業概論期末報告 · 第八組</span>
+        <h1>應用材料 Applied Materials</h1>
+        <p>從半導體設備龍頭看全球佈局、產業環境與跨部門人力資源管理策略</p>
+    </header>
+
+    <!-- 一、訪談記錄 -->
+    <section id="interview" class="container">
+        <div class="section-title">
+            <h2>一、訪談記錄</h2>
+        </div>
+        <div class="card interview-grid">
+            <div class="interview-details">
+                <div class="interview-meta">
+                    <span class="meta-tag">📅 訪談時間：12/5 11:00</span>
+                    <span class="meta-tag">💻 訪談形式：Google Meet 線上訪談</span>
+                </div>
+                <h3>過去職位</h3>
+                <p>Applied Materials（應用材料）資深研究工程師</p>
+
+                <h3>目前職位</h3>
+                <p>Institute of Microelectronics（微電子研究院，IME）資深研究工程師，主要負責晶圓廠營運中的設備管理。</p>
+
+                <h3>工作內容</h3>
+                <p>透過預防性保養、故障排除及持續改善，確保設備能夠正常、穩定且安全地運作。</p>
+            </div>
+            <div class="proof-box">
+                <img src="image.png" alt="Google Meet 線上訪談截圖">
+                <small>訪談證明圖片（會議代碼：oqo-nzkh-vmh ｜ 受訪者：JL ／ 訪談人：Jny）</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- 二、企業簡介 -->
+    <section id="company" class="container">
+        <div class="section-title">
+            <h2>二、企業簡介</h2>
+        </div>
+
+        <!-- 應用材料 Applied Materials 企業標誌 -->
+        <img class="company-banner" src="123.png" alt="Applied Materials 應用材料企業標誌">
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="label">企業名稱</div>
+                <div class="value">應用材料 (Applied Materials)</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">創立時間</div>
+                <div class="value">1967 年</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">台灣員工人數</div>
+                <div class="value">約 3,790 人</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">台灣實收資本額</div>
+                <div class="value">約 21.48 億元新台幣</div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 1.5rem;">
+            <p><strong>產品／服務類別：</strong>提供半導體及顯示器製造所需的設備、技術與服務。</p>
+            <p style="margin-top: 0.5rem;"><strong>主要客群與商業模式：</strong>晶圓代工廠、半導體整合元件製造商（IDM）、記憶體製造商。</p>
+        </div>
+
+        <div class="mvc-grid">
+            <div class="card mvc-card">
+                <h3>🎯 使命 (Mission)</h3>
+                <p>引領材料創新，驅動世界的關鍵變革。</p>
+            </div>
+            <div class="card mvc-card">
+                <h3>🔭 願景 (Vision)</h3>
+                <p>成為全球材料工程技術的領導者，透過持續創新，協助客戶開發更先進的半導體技術，推動未來科技發展，創造更美好的生活。</p>
+            </div>
+            <div class="card mvc-card">
+                <h3>💎 核心價值 (Core Values)</h3>
+                <div class="core-values">
+                    <span>創新</span>
+                    <span>客戶成功</span>
+                    <span>團隊合作</span>
+                    <span>誠信</span>
+                    <span>人才發展</span>
+                    <span>永續發展</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 三、宏觀環境分析 (PEST) -->
+    <section id="pest" class="container">
+        <div class="section-title">
+            <h2>三、宏觀環境分析 (PEST)</h2>
+        </div>
+        <div class="pest-grid">
+            <div class="card pest-card">
+                <div class="pest-letter">P</div>
+                <h3>政治與法律環境 (Political)</h3>
+                <ul>
+                    <li>國際貿易限制</li>
+                    <li>政府政策支持</li>
+                    <li>地緣政治風險</li>
+                </ul>
+            </div>
+            <div class="card pest-card s-card">
+                <div class="pest-letter" style="color:#0284c7;">S</div>
+                <h3>社會環境 (Social)</h3>
+                <ul>
+                    <li>科技產品需求增加</li>
+                    <li>專業人才需求</li>
+                    <li>企業社會責任</li>
+                </ul>
+            </div>
+            <div class="card pest-card e-card">
+                <div class="pest-letter" style="color:#0d9488;">E</div>
+                <h3>經濟環境 (Economic)</h3>
+                <ul>
+                    <li>AI 需求成長</li>
+                    <li>景氣循環影響</li>
+                    <li>地緣政治風險</li>
+                </ul>
+            </div>
+            <div class="card pest-card t-card">
+                <div class="pest-letter" style="color:#4f46e5;">T</div>
+                <h3>科技環境 (Technological)</h3>
+                <ul>
+                    <li>先進製程發展</li>
+                    <li>人工智慧技術</li>
+                    <li>先進封裝技術</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 四、微觀環境分析 -->
+    <section id="micro" class="container">
+        <div class="section-title">
+            <h2>四、微觀環境分析</h2>
+        </div>
+        <div class="micro-grid">
+            <div class="card micro-card">
+                <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" alt="半導體設備與晶圓製程客戶">
+                <h3>1. 客戶 (Customers)</h3>
+                <ul>
+                    <li>客戶對晶片效能、製程精度及生產效率的要求越來越高。</li>
+                    <li>半導體設備價格高昂，客戶在採購時會高度重視設備品質、技術能力及售後服務。</li>
+                </ul>
+            </div>
+            <div class="card micro-card">
+                <img src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=800&q=80" alt="精密零組件與電子元件供應商">
+                <h3>2. 供應商 (Suppliers)</h3>
+                <ul>
+                    <li>需要向全球供應商採購精密零組件、特殊材料及電子元件。</li>
+                    <li>半導體設備對零件精度及品質要求極高，供應鏈穩定度至關重要。</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 五、管理問題 -->
+    <section id="management" class="container">
+        <div class="section-title">
+            <h2>五、管理問題：跨國與跨部門的人力資源管理</h2>
+        </div>
+        <div class="card problem-wrapper">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="跨國與跨部門團隊溝通">
+            <div>
+                <div class="problem-item">
+                    <h3>1. 跨國溝通與文化差異</h3>
+                    <ul>
+                        <li>不同國家的員工在語言、文化及工作習慣上有所差異，可能造成溝通上的誤解。</li>
+                        <li>各地區的管理制度及工作方式不同，增加跨國團隊合作的難度。</li>
+                    </ul>
+                </div>
+                <div class="problem-item" style="margin-bottom: 0;">
+                    <h3>2. 跨部門合作與人力配置</h3>
+                    <ul>
+                        <li>研發、製造、業務及售後服務部門的工作目標不同，可能產生溝通落差。</li>
+                        <li>部門之間若缺乏資訊共享，可能造成工作重複或進度延誤。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 六、企劃執行方案 -->
+    <section id="proposal" class="container">
+        <div class="section-title">
+            <h2>六、企劃執行方案</h2>
+        </div>
+        <div class="plan-flow">
+            <div class="flow-step">
+                <span class="step-badge">導入前現況 (Before)</span>
+                <h3>部門隔閡與資源重疊</h3>
+                <p style="margin-top: 0.8rem;">應用材料內部包含研發、製造、業務及售後服務等不同部門，各部門負責的工作內容與目標不同。</p>
+                <p style="margin-top: 0.6rem;">在日常營運及專案執行過程中，可能因為部門之間缺乏溝通、資訊共享不足，或人力分配不均，造成工作進度延誤及重複作業。</p>
+            </div>
+
+            <div class="flow-step action">
+                <span class="step-badge">改善計畫 (Action Plan)</span>
+                <h3>擬定具體落實方案</h3>
+                <ul>
+                    <li><strong>建立跨部門專案小組：</strong>打破部門藩籬，建立直接對話與資訊同步窗口。</li>
+                    <li><strong>明確分配工作與責任：</strong>釐清各階段權責歸屬，避免任務重疊或三不管地帶。</li>
+                    <li><strong>定期檢視人力配置：</strong>依據專案進度動態調整各部門人力負擔。</li>
+                </ul>
+            </div>
+
+            <div class="flow-step result">
+                <span class="step-badge">效益評估 (Expected Outcome)</span>
+                <h3>提升整體營運績效</h3>
+                <p style="margin-top: 0.8rem;">透過改善跨部門溝通與人力配置：</p>
+                <ul>
+                    <li>有效降低工作延誤與重複作業</li>
+                    <li>減輕員工額外的人力負擔</li>
+                    <li>大幅提升跨團隊合作效率與企業整體營運績效</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>企業概論期末報告 · 第八組 | 資料來源：團隊訪談與企業公開資訊整理</p>
+    </footer>
+
+</body>
+</html>
