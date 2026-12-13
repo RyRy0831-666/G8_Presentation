@@ -3320,6 +3320,48 @@
             outline-offset: 3px;
         }
 
+        /* =========================================================
+           v34.3 CH.05 MANAGEMENT — SCROLL-ACTIVATED CONTINUOUS LIVE MOTION
+           Still until scroll reaches each diagram; keeps animating smoothly when wheel stops;
+           auto-pauses off-screen and disables cleanly under prefers-reduced-motion.
+           ========================================================= */
+        .mgmt-node-stage .mgmt-pulse-ring {
+            animation-play-state: paused !important;
+        }
+        .mgmt-node-stage.is-live .mgmt-pulse-ring {
+            animation-play-state: running !important;
+        }
+        .mgmt-live-layer {
+            opacity: 0;
+            transition: opacity 0.45s var(--ease-out);
+            pointer-events: none;
+        }
+        .mgmt-node-stage.is-live .mgmt-live-layer {
+            opacity: 1;
+        }
+        .mgmt-node-stage.is-live [data-mgmt-arc-a="3"],
+        .mgmt-node-stage.is-live [data-mgmt-arc-a="4"],
+        .mgmt-node-stage.is-live [data-mgmt-arc-b="3"],
+        .mgmt-node-stage.is-live [data-mgmt-arc-b="4"],
+        .mgmt-node-stage.is-live [data-mgmt-arc-b="5"] {
+            animation: mgmtDashFlow 2.6s linear infinite;
+        }
+        .mgmt-node-stage.is-live [data-mgmt-node-b="4"] rect {
+            animation: mgmtDashFlow 3.4s linear infinite;
+        }
+        .mgmt-node-stage.is-live [data-mgmt-gap-a="1"],
+        .mgmt-node-stage.is-live [data-mgmt-gap-b="1"] {
+            animation: mgmtGapAlert 2.4s ease-in-out infinite;
+        }
+        @keyframes mgmtDashFlow {
+            from { stroke-dashoffset: 0; }
+            to { stroke-dashoffset: -24; }
+        }
+        @keyframes mgmtGapAlert {
+            0%, 100% { opacity: 0.65; }
+            50% { opacity: 1; filter: drop-shadow(0 0 4px rgba(168, 224, 255, 0.85)); }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
             .cross-ruler span { transform: scale(1) rotate(180deg) !important; }
@@ -3342,7 +3384,8 @@
             .mission-line { transform: none !important; opacity: 1 !important; }
             .core-values li { opacity: 1 !important; transform: none !important; }
             .preloader-aura, .preloader-ring-cw, .preloader-ring-ccw, .preloader-sparks i, .preloader-live-dot, .preloader-enter-btn { animation: none !important; }
-            .preloader-exit-scan { display: none !important; }
+            .preloader-exit-scan, .mgmt-live-layer { display: none !important; }
+            .mgmt-node-stage.is-live [data-mgmt-arc-a], .mgmt-node-stage.is-live [data-mgmt-arc-b], .mgmt-node-stage.is-live [data-mgmt-node-b="4"] rect, .mgmt-node-stage.is-live [data-mgmt-gap-a], .mgmt-node-stage.is-live [data-mgmt-gap-b], .mgmt-node-stage .mgmt-pulse-ring { animation: none !important; }
             .proposal-viewport { overflow: visible; width: 100%; padding: 8px 0; display: block; }
             .proposal-horizontal-track { position: static; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; margin-right: 0; min-height: auto; gap: 20px; }
             .timeline-stage { position: static !important; width: auto; min-height: auto; opacity: 1 !important; transform: none !important; }
@@ -4105,6 +4148,12 @@
                                             <circle cx="402" cy="128" r="4.5" fill="#FFFFFF"/>
                                             <text x="402" y="152" text-anchor="middle" fill="rgba(247,248,250,0.92)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" letter-spacing="1">JP / SG</text>
                                         </g>
+                                        <g class="mgmt-live-layer" data-visual-marker="true" aria-hidden="true">
+                                            <circle id="mgmt-ripple-eu" cx="192" cy="86" r="6" stroke="#8AD4FF" stroke-width="1.2" opacity="0"/>
+                                            <circle id="mgmt-pkt-a1" cx="64" cy="128" r="3.2" fill="#E6F5FF" filter="url(#mgmt-glow-a)" opacity="0"/>
+                                            <circle id="mgmt-pkt-a2" cx="192" cy="86" r="2.8" fill="#8AD4FF" filter="url(#mgmt-glow-a)" opacity="0"/>
+                                            <circle id="mgmt-pkt-a3" cx="330" cy="122" r="3.0" fill="#E6F5FF" filter="url(#mgmt-glow-a)" opacity="0"/>
+                                        </g>
                                     </svg>
                                 </div>
 
@@ -4188,6 +4237,13 @@
                                             <rect x="342" y="120" width="94" height="36" rx="2" fill="rgba(247,248,250,0.06)" stroke="rgba(166,184,202,0.72)" stroke-width="1.5" stroke-dasharray="4 3"/>
                                             <circle cx="342" cy="138" r="3.6" fill="#A8C0D6"/>
                                             <text x="389" y="142" text-anchor="middle" fill="rgba(247,248,250,0.92)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="1.2">SERVICE</text>
+                                        </g>
+                                        <g class="mgmt-live-layer" data-visual-marker="true" aria-hidden="true">
+                                            <circle id="mgmt-pkt-b1" cx="112" cy="66" r="3.2" fill="#E6F5FF" filter="url(#mgmt-glow-b)" opacity="0"/>
+                                            <circle id="mgmt-pkt-b2" cx="294" cy="82" r="2.8" fill="#58B4E8" filter="url(#mgmt-glow-b)" opacity="0"/>
+                                            <circle id="mgmt-pkt-b3" cx="120" cy="134" r="2.6" fill="#A8E2FF" filter="url(#mgmt-glow-b)" opacity="0"/>
+                                            <circle id="mgmt-pkt-b4" cx="88" cy="88" r="2.5" fill="#CFE9FF" opacity="0"/>
+                                            <circle id="mgmt-pkt-b5" cx="128" cy="148" r="2.5" fill="#CFE9FF" opacity="0"/>
                                         </g>
                                     </svg>
                                 </div>
@@ -5571,21 +5627,27 @@
                                 pin: true,
                                 scrub: 0.65,
                                 anticipatePin: 1,
+                                onToggle: (self) => {
+                                    if (!self.isActive && window.__syncMgmtLive) window.__syncMgmtLive(false, false);
+                                },
                                 onUpdate: (self) => {
                                     const pr = self.progress;
                                     if (bar5) bar5.style.transform = "scaleX(" + pr.toFixed(4) + ")";
                                     steps5.forEach((el, i) => el.classList.toggle("is-reached", pr >= (i === 0 ? 0 : 0.44)));
                                     if (issue1) issue1.classList.toggle("is-focused", pr >= 0.04 && pr < 0.48);
                                     if (issue2) issue2.classList.toggle("is-focused", pr >= 0.48);
-                                    const wantA = pr >= 0.28;
+                                    const wantA = pr >= 0.18;
                                     if (wantA !== dashARestored) {
                                         dashARestored = wantA;
                                         arcsA.forEach((p) => { if (p.dataset.origDash) p.style.strokeDasharray = wantA ? p.dataset.origDash : p.dataset.pathLen; });
                                     }
-                                    const wantB = pr >= 0.72;
+                                    const wantB = pr >= 0.52;
                                     if (wantB !== dashBRestored) {
                                         dashBRestored = wantB;
                                         arcsB.forEach((p) => { if (p.dataset.origDash) p.style.strokeDasharray = wantB ? p.dataset.origDash : p.dataset.pathLen; });
+                                    }
+                                    if (window.__syncMgmtLive) {
+                                        window.__syncMgmtLive(self.isActive && pr >= 0.14, self.isActive && pr >= 0.44);
                                     }
                                 }
                             }
@@ -5619,6 +5681,83 @@
                             tl5.to(wrap5, { y: 0, opacity: 1, duration: 1.10, ease: "none" }, 0.0);
                             tl5.to(wrap5, { y: -24, opacity: 0.45, duration: 0.12, ease: "power2.in" }, 1.10);
                         }
+
+                        // v34.3 Scroll-Activated Continuous SVG Signal Packet Loops (zero layout reads, auto-paused off-screen!)
+                        function makePathRider(pathSel, pktId, dur, opts) {
+                            const pathEl = stageMgmt.querySelector(pathSel);
+                            const pktEl = document.getElementById(pktId);
+                            if (!pathEl || !pktEl || typeof pathEl.getTotalLength !== "function") return null;
+                            const total = pathEl.getTotalLength();
+                            const reverse = !!(opts && opts.reverse);
+                            const haltAtEnd = !!(opts && opts.haltAtEnd);
+                            const proxy = { t: 0 };
+                            const sub = gsap.timeline({ repeat: -1, repeatDelay: (opts && opts.delay) || 0.35 });
+                            sub.fromTo(proxy, { t: 0 }, {
+                                t: 1,
+                                duration: dur,
+                                ease: haltAtEnd ? "power2.out" : "power1.inOut",
+                                onUpdate: () => {
+                                    const frac = reverse ? (1 - proxy.t) : proxy.t;
+                                    const pt = pathEl.getPointAtLength(Math.max(0, Math.min(total, frac * total)));
+                                    pktEl.setAttribute("cx", pt.x.toFixed(1));
+                                    pktEl.setAttribute("cy", pt.y.toFixed(1));
+                                    const fadeIn = Math.min(1, proxy.t / 0.14);
+                                    const fadeOut = haltAtEnd
+                                        ? (proxy.t > 0.78 ? Math.max(0, 1 - (proxy.t - 0.78) / 0.22) : 1)
+                                        : Math.min(1, (1 - proxy.t) / 0.14);
+                                    pktEl.setAttribute("opacity", (fadeIn * fadeOut * 0.96).toFixed(3));
+                                }
+                            });
+                            return sub;
+                        }
+
+                        const liveLoopA = gsap.timeline({ paused: true });
+                        const rA1 = makePathRider('[data-mgmt-arc-a="1"]', "mgmt-pkt-a1", 2.1, { delay: 0.45 });
+                        const rA2 = makePathRider('[data-mgmt-arc-a="2"]', "mgmt-pkt-a2", 1.55, { delay: 0.85, haltAtEnd: true });
+                        const rA3 = makePathRider('[data-mgmt-arc-a="5"]', "mgmt-pkt-a3", 1.85, { delay: 0.55 });
+                        if (rA1) liveLoopA.add(rA1, 0);
+                        if (rA2) liveLoopA.add(rA2, 0.45);
+                        if (rA3) liveLoopA.add(rA3, 0.95);
+                        const euRip = document.getElementById("mgmt-ripple-eu");
+                        if (euRip) {
+                            liveLoopA.fromTo(
+                                euRip,
+                                { attr: { r: 6 }, opacity: 0.72 },
+                                { attr: { r: 17 }, opacity: 0, duration: 1.5, ease: "power2.out", repeat: -1, repeatDelay: 1.05 },
+                                0.35
+                            );
+                        }
+
+                        const liveLoopB = gsap.timeline({ paused: true });
+                        const rB1 = makePathRider('[data-mgmt-arc-b="1"]', "mgmt-pkt-b1", 2.0, { delay: 0.40 });
+                        const rB2 = makePathRider('[data-mgmt-arc-b="2"]', "mgmt-pkt-b2", 2.25, { delay: 0.35 });
+                        const rB3 = makePathRider('[data-mgmt-arc-b="3"]', "mgmt-pkt-b3", 2.25, { delay: 0.35, reverse: true });
+                        const rB4 = makePathRider('[data-mgmt-arc-b="4"]', "mgmt-pkt-b4", 2.35, { delay: 0.75, haltAtEnd: true });
+                        const rB5 = makePathRider('[data-mgmt-arc-b="5"]', "mgmt-pkt-b5", 2.45, { delay: 0.95, haltAtEnd: true });
+                        if (rB1) liveLoopB.add(rB1, 0);
+                        if (rB2) liveLoopB.add(rB2, 0.25);
+                        if (rB3) liveLoopB.add(rB3, 0.65);
+                        if (rB4) liveLoopB.add(rB4, 0.30);
+                        if (rB5) liveLoopB.add(rB5, 0.90);
+
+                        let isLiveA = false;
+                        let isLiveB = false;
+                        window.__mgmtLiveState = { liveA: false, liveB: false };
+                        window.__syncMgmtLive = function (wantLiveA, wantLiveB) {
+                            const nextA = !isReducedMotion() && !!wantLiveA;
+                            const nextB = !isReducedMotion() && !!wantLiveB;
+                            if (nextA !== isLiveA) {
+                                isLiveA = nextA;
+                                if (stageA) stageA.classList.toggle("is-live", isLiveA);
+                                if (isLiveA) liveLoopA.play(); else liveLoopA.pause();
+                            }
+                            if (nextB !== isLiveB) {
+                                isLiveB = nextB;
+                                if (stageB) stageB.classList.toggle("is-live", isLiveB);
+                                if (isLiveB) liveLoopB.play(); else liveLoopB.pause();
+                            }
+                            window.__mgmtLiveState = { liveA: isLiveA, liveB: isLiveB };
+                        };
                     }
 
                     // v30 ACT 06 — PROPOSAL: 3-Card Stacked Depth Flashcard Deck (Scroll + Clickable 01/02/03 Tabs, Zero Reflow!)
